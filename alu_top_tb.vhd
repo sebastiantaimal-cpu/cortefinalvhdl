@@ -7,7 +7,6 @@ end alu_top_tb;
 
 architecture sim of alu_top_tb is
 
-    -- Declaración del componente Top-Level a probar
     component alu_top is
         port (
             A       : in  std_logic_vector(7 downto 0);
@@ -21,12 +20,10 @@ architecture sim of alu_top_tb is
         );
     end component;
 
-    -- Señales de estímulo (entradas)
     signal A_tb       : std_logic_vector(7 downto 0) := (others => '0');
     signal B_tb       : std_logic_vector(7 downto 0) := (others => '0');
     signal ALU_Sel_tb : std_logic_vector(2 downto 0) := "000";
 
-    -- Señales de observación (salidas)
     signal NZVC_tb    : std_logic_vector(3 downto 0);
     signal HEX3_tb    : std_logic_vector(6 downto 0);
     signal HEX2_tb    : std_logic_vector(6 downto 0);
@@ -35,7 +32,6 @@ architecture sim of alu_top_tb is
 
 begin
 
-    -- Instanciación de la Unidad Bajo Prueba (UUT)
     UUT : alu_top
         port map (
             A       => A_tb,
@@ -48,12 +44,9 @@ begin
             HEX0    => HEX0_tb
         );
 
-    -- Proceso de estímulos
     stim_proc : process
     begin
-        -- =====================================================================
-        -- PRUEBAS DE SUMA (ALU_Sel = "000")
-        -- =====================================================================
+        -- PRUEBAS DE SUMA ALU_Sel = "000"
         ALU_Sel_tb <= "000";
 
         -- Caso 1: Cero (0 + 0 = 0x00) -> Prueba bandera Z = 1
@@ -76,9 +69,7 @@ begin
         A_tb <= x"9C"; B_tb <= x"CE";
         wait for 20 ns;
 
-        -- =====================================================================
-        -- PRUEBAS DE RESTA (ALU_Sel = "001")
-        -- =====================================================================
+        -- PRUEBAS DE RESTA ALU_Sel = "001"
         ALU_Sel_tb <= "001";
 
         -- Caso 6: Ejemplo del tablero (5 - 5 = 0 -> 0x05 - 0x05 = 0x00) -> Prueba Z = 1
@@ -101,7 +92,6 @@ begin
         A_tb <= x"AD"; B_tb <= x"4E";
         wait for 20 ns;
 
-        -- Fin de la simulación
         wait;
     end process;
 
