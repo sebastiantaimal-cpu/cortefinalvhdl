@@ -52,7 +52,6 @@ architecture arch_memory_top of memory_top is
 
 begin
 
-	-- Muestra la entrada del dipswitch en los LEDs de la FPGA
 	leds_dip <= data_in;
 
 	U_MEM : memory
@@ -69,7 +68,6 @@ begin
 			data_out    => mem_data_out
 		);
 
-	-- data_out solo va a los displays de 7 segmentos HEX3 y HEX2
 	U_DECO_DATA : deco_hex_8bit
 		port map (
 			data_in  => mem_data_out,
