@@ -6,14 +6,14 @@
 4. **Limitación en el estudio independiente:** El uso de modelos de hardware y versiones de software anteriores dificultó el estudio autónomo, al haber menos guías directas y mayores detalles de compatibilidad o configuración al resolver dudas por cuenta propia.
 5. **Limitaciones frente a tecnologías actuales:** Trabajar con plataformas y herramientas desactualizadas frente a las tecnologías actuales implica una brecha respecto a los entornos y flujos modernos de diseño digital, requiriendo adaptación adicional en el futuro.
 ## Archivos del repositorio
-ALU
+## ALU
 - `alu.vhd`: Unidad aritmético-lógica de 8 bits y generación de banderas `NZVC`.
 - `alu_top.vhd`: top-level de la ALU para integración y pruebas en la FPGA.
 - `alu_top_tb.vhd`: testbench para simulación funcional de la ALU.
-MEMORIA
+## MEMORIA
 - `memory.vhd`: Control y direccionamiento del bloque de memoria y puertos.
 - `memory_top.vhd`: top-level del sistema de memoria y visualización.
 - `rom_128x8_sync.vhd`: Memoria ROM síncrona de 128 direcciones por 8 bits.
 - `rw_96x8_sync.vhd`: Memoria RAM síncrona de lectura/escritura de 96 direcciones por 8 bits.
-DECODIFICADOR
+## DECODIFICADOR
 - `deco_hex_8bit.vhd`: Decodificador hexadecimal de 8 bits hacia displays de 7 segmentos.
